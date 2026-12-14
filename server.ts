@@ -224,6 +224,7 @@ async function startServer() {
       res.setHeader("Content-Type", "application/zip");
       res.setHeader("Content-Disposition", 'attachment; filename="Blackout-Quest.zip"');
       res.setHeader("Content-Length", String(zipBuffer.length));
+      res.setHeader("Cache-Control", "no-store");
       res.send(zipBuffer);
     } catch (err: unknown) {
       const message = err instanceof Error ? err.message : "Failed to export project archive";

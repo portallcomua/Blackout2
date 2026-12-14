@@ -24,10 +24,45 @@ export function MenuModal({
 }: MenuModalProps) {
   const [slots, setSlots] = useState(() => SaveManager.listSlots());
   const [confirmRestart, setConfirmRestart] = useState(false);
+  const [downloadingZip, setDownloadingZip] = useState(false);
+  const [zipError, setZipError] = useState<string | null>(null);
 
   const handleSave = (slotId: string, label: string) => {
     onSaveToSlot(slotId, label);
     setSlots(SaveManager.listSlots());
+  };
+
+  const handleDownloadZip = async () => {
+    if (downloadingZip) return;
+    setDownloadingZip(true);
+    setZipError(null);
+    try {
+      const res = await fetch(`/api/export-zip?t=${Date.now()}`, {
+        credentials: 'include',
+        cache: 'no-store',
+      });
+      if (!res.ok) {
+        throw new Error(`HTTP ${res.status}`);
+      }
+      const buf = await res.arrayBuffer();
+      const bytes = new Uint8Array(buf);
+      if (bytes.length < 100 || bytes[0] !== 0x50 || bytes[1] !== 0x4b) {
+        throw new Error('Сервер повернув не ZIP-архів (перезавантажте сторінку й спробуйте ще раз).');
+      }
+      const blob = new Blob([bytes], { type: 'application/zip' });
+      const blobUrl = URL.createObjectURL(blob);
+      const link = document.createElement('a');
+      link.href = blobUrl;
+      link.download = 'Blackout-Quest.zip';
+      document.body.appendChild(link);
+      link.click();
+      link.remove();
+      window.setTimeout(() => URL.revokeObjectURL(blobUrl), 15000);
+    } catch (err: unknown) {
+      setZipError(err instanceof Error ? err.message : 'Не вдалося завантажити архів');
+    } finally {
+      setDownloadingZip(false);
+    }
   };
 
   return (
@@ -202,24 +237,30 @@ export function MenuModal({
         <div className="mt-5 space-y-2.5 border-t border-slate-800 pt-4">
           <PWAInstallButton variant="panel" />
 
-          <div className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-slate-800 bg-slate-900/75 p-3.5">
-            <div className="flex items-center gap-2">
-              <FileArchive className="h-4 w-4 text-amber-400" />
-              <div>
-                <div className="text-xs font-bold text-white">Архів коду для GitHub і збірки APK</div>
-                <div className="text-[11px] text-slate-400">
-                  Усередині вже є сценарій автозбірки Android APK для вашого GitHub.
+          <div className="rounded-xl border border-slate-800 bg-slate-900/75 p-3.5">
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <div className="flex items-center gap-2">
+                <FileArchive className="h-4 w-4 text-amber-400" />
+                <div>
+                  <div className="text-xs font-bold text-white">Архів коду для GitHub і збірки APK</div>
+                  <div className="text-[11px] text-slate-400">
+                    Усередині вже є сценарій автозбірки Android APK для вашого GitHub.
+                  </div>
                 </div>
               </div>
+              <button
+                type="button"
+                disabled={downloadingZip}
+                onClick={() => void handleDownloadZip()}
+                className="inline-flex h-9 items-center gap-1.5 rounded-lg bg-amber-500 px-3 text-xs font-bold text-slate-950 hover:bg-amber-400 disabled:opacity-60 whitespace-nowrap shrink-0"
+              >
+                <Download className="h-3.5 w-3.5" />
+                {downloadingZip ? 'Пакуємо...' : 'Скачати ZIP'}
+              </button>
             </div>
-            <a
-              href="/api/export-zip"
-              download="Blackout-Quest.zip"
-              className="inline-flex h-9 items-center gap-1.5 rounded-lg bg-amber-500 px-3 text-xs font-bold text-slate-950 hover:bg-amber-400 whitespace-nowrap shrink-0"
-            >
-              <Download className="h-3.5 w-3.5" />
-              Скачати ZIP
-            </a>
+            {zipError && (
+              <p className="mt-2 text-xs text-rose-300">{zipError}</p>
+            )}
           </div>
         </div>
 
