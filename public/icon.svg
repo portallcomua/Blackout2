@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0d1424" />
+      <stop offset="100%" stop-color="#172544" />
+    </linearGradient>
+    <linearGradient id="gold" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#fde047" />
+      <stop offset="100%" stop-color="#f59e0b" />
+    </linearGradient>
+  </defs>
+  <rect width="512" height="512" rx="96" fill="url(#bg)" />
+  <circle cx="256" cy="256" r="185" fill="#1e293b" stroke="#f59e0b" stroke-width="10" />
+  <!-- Teapot body -->
+  <path d="M168 250 C168 190 344 190 344 250 L332 342 C328 362 310 374 288 374 L224 374 C202 374 184 362 180 342 Z" fill="url(#gold)" stroke="#0f172a" stroke-width="10" stroke-linejoin="round" />
+  <!-- Teapot lid -->
+  <ellipse cx="256" cy="212" rx="68" ry="20" fill="#fbbf24" stroke="#0f172a" stroke-width="8" />
+  <circle cx="256" cy="184" r="16" fill="#fde047" stroke="#0f172a" stroke-width="8" />
+  <!-- Spout & handle -->
+  <path d="M174 258 C134 254 118 220 108 196 C126 196 144 214 176 232" fill="#f59e0b" stroke="#0f172a" stroke-width="8" stroke-linejoin="round" />
+  <path d="M342 238 C388 238 394 316 336 326" fill="none" stroke="#f59e0b" stroke-width="18" stroke-linecap="round" />
+  <!-- Lightning bolt on teapot -->
+  <polygon points="266,240 232,294 260,294 246,346 286,286 258,286" fill="#0f172a" stroke="#fef08a" stroke-width="4" stroke-linejoin="round" />
+</svg>

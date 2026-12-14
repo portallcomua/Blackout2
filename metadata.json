@@ -1,0 +1,6 @@
+{
+  "name": "Blackout Quest",
+  "description": "Інтерактивний український мультфільм-квест у дусі Space Quest IV",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
