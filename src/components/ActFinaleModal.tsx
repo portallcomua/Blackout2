@@ -1,4 +1,8 @@
 import { Award, Compass, RotateCcw, Sparkles, X } from 'lucide-react';
+import { FAIL_EVENTS } from '../data/dialogues';
+import { SCENES } from '../data/scenes';
+import { FAIL_EVENTS } from '../data/dialogues';
+import { SCENES } from '../data/scenes';
 
 interface ActFinaleModalProps {
   mode: 'act1' | 'full_game';
@@ -61,14 +65,14 @@ export function ActFinaleModal({
           <div className="grid grid-cols-3 gap-2.5 rounded-xl border border-slate-800 bg-slate-900/80 p-3 text-center">
             <div>
               <div className="font-mono-num text-xl font-bold text-amber-400">
-                {isFullGame ? '9 / 9' : '4 / 9'}
+                {isFullGame ? `${Object.keys(SCENES).length} / ${Object.keys(SCENES).length}` : `4 / ${Object.keys(SCENES).length}`}
               </div>
               <div className="text-[11px] text-slate-400">Локацій пройдено</div>
             </div>
             <div>
               <div className="font-mono-num text-xl font-bold text-rose-400">{failCount}</div>
               <div className="text-[11px] text-slate-400">
-                Провалів ({unlockedFails.length}/9)
+                Провалів ({unlockedFails.length}/{Object.keys(FAIL_EVENTS).length})
               </div>
             </div>
             <div>
@@ -107,7 +111,7 @@ export function ActFinaleModal({
                 className="inline-flex flex-1 items-center justify-center gap-1.5 rounded-xl bg-amber-500 px-4 py-2.5 text-sm font-bold text-slate-950 hover:bg-amber-400"
               >
                 <Award className="h-4 w-4" />
-                Журнал провалів ({unlockedFails.length}/9)
+                Журнал провалів ({unlockedFails.length}/{Object.keys(FAIL_EVENTS).length})
               </button>
             )}
             <button

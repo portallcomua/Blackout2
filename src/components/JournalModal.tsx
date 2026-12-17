@@ -41,6 +41,20 @@ const ACHIEVEMENTS = [
     check: (f: Record<string, boolean>) => Boolean(f.samovar_disabled),
   },
   {
+    id: 'ach_markets',
+    title: 'Ревізор супермаркетів',
+    desc: 'Побував у «Сільпо», «Форі» та «АТБ-Маркеті» під час блекауту.',
+    check: (f: Record<string, boolean>) =>
+      Boolean(f.visited_silpo && f.visited_fora && f.visited_atb),
+  },
+  {
+    id: 'ach_markets',
+    title: 'Ревізор супермаркетів',
+    desc: 'Побував у «Сільпо», «Форі» та «АТБ-Маркеті» під час блекауту.',
+    check: (f: Record<string, boolean>) =>
+      Boolean(f.visited_silpo && f.visited_fora && f.visited_atb),
+  },
+  {
     id: 'ach_win',
     title: 'Світло і борщ врятовано!',
     desc: 'Пройшов фінал усіма 4 героями та повернув світло містечку.',

@@ -72,7 +72,11 @@ export interface SceneHotspot {
     | 'samovar_steam'
     | 'drone_pigeons'
     | 'roof_teapot_glow'
-    | 'festive_tea';
+    | 'festive_tea'
+    | 'market_generator'
+    | 'silpo_kso_glow'
+    | 'fora_fridge_glow'
+    | 'atb_bag_glow';
   targetScene?: string;
   targetSpawn?: Point2D;
 }
@@ -96,7 +100,8 @@ export type SceneAmbientKind =
   | 'dispatch_room'
   | 'bunker_reactor'
   | 'tv_rooftop'
-  | 'festive_yard';
+  | 'festive_yard'
+  | 'market_alley';
 
 export interface SceneData {
   id: string;
@@ -162,7 +167,11 @@ export interface ItemDef {
     | 'magic_teapot'
     | 'access_card'
     | 'gold_fuse'
-    | 'decoded_code';
+    | 'decoded_code'
+    | 'silpo_croissant'
+    | 'fora_coupon'
+    | 'atb_bag'
+    | 'energy_kvass';
 }
 
 export interface ItemCombination {

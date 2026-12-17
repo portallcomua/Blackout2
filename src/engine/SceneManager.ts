@@ -428,6 +428,35 @@ export class SceneManager {
       g2.addColorStop(1, 'rgba(253, 224, 71, 0)');
       ctx.fillStyle = g2;
       ctx.fillRect(740, 290, 340, 340);
+
+      if (scene.id === 'shop') {
+        const pulse = 0.72 + Math.sin(timeSec * 3.5) * 0.22;
+        ctx.save();
+        ctx.fillStyle = `rgba(15, 23, 42, ${pulse * 0.85})`;
+        ctx.strokeStyle = '#fbbf24';
+        ctx.lineWidth = 1.6;
+        ctx.beginPath();
+        ctx.roundRect(24, 592, 210, 30, 8);
+        ctx.fill();
+        ctx.stroke();
+        ctx.fillStyle = '#fde68a';
+        ctx.font = '700 12px "Plus Jakarta Sans", system-ui, sans-serif';
+        ctx.textAlign = 'center';
+        ctx.fillText('↙ Сільпо · Фора · АТБ', 129, 611);
+        ctx.restore();
+      }
+    } else if (scene.ambientKind === 'market_alley') {
+      const silpoGlow = ctx.createRadialGradient(340, 385, 14, 340, 385, 175);
+      silpoGlow.addColorStop(0, `rgba(251, 146, 60, ${0.25 + Math.sin(timeSec * 5.2) * 0.04})`);
+      silpoGlow.addColorStop(1, 'rgba(251, 146, 60, 0)');
+      ctx.fillStyle = silpoGlow;
+      ctx.fillRect(150, 200, 380, 380);
+
+      const atbGlow = ctx.createRadialGradient(990, 390, 12, 990, 390, 165);
+      atbGlow.addColorStop(0, `rgba(56, 189, 248, ${0.2 + Math.cos(timeSec * 6) * 0.04})`);
+      atbGlow.addColorStop(1, 'rgba(56, 189, 248, 0)');
+      ctx.fillStyle = atbGlow;
+      ctx.fillRect(820, 210, 340, 340);
     } else if (scene.ambientKind === 'tower_square' || scene.ambientKind === 'tv_rooftop') {
       const glow = 0.22 + Math.sin(timeSec * 4) * 0.05;
       const tGrad = ctx.createRadialGradient(1040, 460, 12, 1040, 460, 175);
@@ -688,6 +717,43 @@ export class SceneManager {
           ctx.fillStyle = `rgba(254, 243, 199, ${(1 - age) * 0.5})`;
           ctx.beginPath();
           ctx.arc(cx - 28 + Math.sin(timeSec * 2 + i) * 6, cy - 18 - age * 36, 5 + age * 6, 0, Math.PI * 2);
+          ctx.fill();
+        }
+        break;
+      }
+      case 'market_generator': {
+        const rumble = Math.sin(timeSec * 28) * 1.4;
+        for (let i = 0; i < 3; i++) {
+          const age = (timeSec * 0.9 + i * 0.33) % 1;
+          ctx.fillStyle = `rgba(203, 213, 225, ${(1 - age) * 0.36})`;
+          ctx.beginPath();
+          ctx.arc(cx + 18 + rumble + age * 14, hs.bounds.y - age * 42, 6 + age * 8, 0, Math.PI * 2);
+          ctx.fill();
+        }
+        break;
+      }
+      case 'silpo_kso_glow': {
+        const pulse = 0.25 + Math.sin(timeSec * 4.5) * 0.12;
+        ctx.fillStyle = `rgba(248, 113, 113, ${pulse})`;
+        ctx.beginPath();
+        ctx.roundRect(cx - 42, hs.bounds.y + 42, 84, 92, 8);
+        ctx.fill();
+        break;
+      }
+      case 'fora_fridge_glow': {
+        const cool = 0.16 + Math.cos(timeSec * 3.2) * 0.06;
+        ctx.fillStyle = `rgba(186, 230, 253, ${cool})`;
+        ctx.beginPath();
+        ctx.roundRect(hs.bounds.x + 14, hs.bounds.y + 52, hs.bounds.w - 28, hs.bounds.h - 70, 10);
+        ctx.fill();
+        break;
+      }
+      case 'atb_bag_glow': {
+        if (!flags.took_atb_bag) {
+          const shimmer = 0.4 + Math.sin(timeSec * 5) * 0.35;
+          ctx.fillStyle = `rgba(96, 165, 250, ${shimmer})`;
+          ctx.beginPath();
+          ctx.arc(cx, cy - 20, 18, 0, Math.PI * 2);
           ctx.fill();
         }
         break;

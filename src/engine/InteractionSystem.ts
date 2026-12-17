@@ -231,13 +231,16 @@ export function resolveInteraction(params: {
       };
     }
     if (verb === 'use') {
-      if (selectedItem === 'duct_tape') {
+      if (selectedItem === 'duct_tape' || selectedItem === 'atb_bag') {
         return {
           speaker: activeHero,
           setFlags: ['pole_insulated'],
           sfx: 'combine',
           heroAnim: 'interact',
-          line: 'Синя ізострічка тримає всю країну — тепер і ця коробка перестала іскрити!',
+          line:
+            selectedItem === 'atb_bag'
+              ? 'Легендарний пакет «АТБ» витримує 380 вольт і навіть прямий погляд Баби Галі! Коробка надійно заізольована!'
+              : 'Синя ізострічка тримає всю країну — тепер і ця коробка перестала іскрити!',
         };
       }
       return {
@@ -568,6 +571,32 @@ export function resolveInteraction(params: {
     };
   }
 
+  if (hotspotId === 'shop_to_market') {
+    if (verb === 'look') {
+      return {
+        speaker: 'narrator',
+        line: 'Вечірня дорога веде прямо на Торгову алею, де працюють «Сільпо», «Фора» та «АТБ»!',
+      };
+    }
+    return {
+      transitionScene: { sceneId: 'market_alley', spawn: { x: 155, y: 605 } },
+      sfx: 'door',
+    };
+  }
+
+  if (hotspotId === 'shop_to_market') {
+    if (verb === 'look') {
+      return {
+        speaker: 'narrator',
+        line: 'Вечірня дорога веде прямо на Торгову алею, де працюють «Сільпо», «Фора» та «АТБ»!',
+      };
+    }
+    return {
+      transitionScene: { sceneId: 'market_alley', spawn: { x: 155, y: 605 } },
+      sfx: 'door',
+    };
+  }
+
   if (hotspotId === 'liuda_npc') {
     if (verb === 'look') {
       return {
@@ -828,13 +857,16 @@ export function resolveInteraction(params: {
           line: 'Підсвітили робочим ліхтарем таємний тумблер усередині щитка й перемкнули живлення на підйомник!',
         };
       }
-      if (selectedItem === 'duct_tape') {
+      if (selectedItem === 'duct_tape' || selectedItem === 'atb_bag') {
         return {
           speaker: activeHero,
           setFlags: ['tower_fusebox_fixed'],
           sfx: 'combine',
           heroAnim: 'interact',
-          line: 'Синя ізострічка з’єднала обірваний контакт — підйомник знову має напругу!',
+          line:
+            selectedItem === 'atb_bag'
+              ? 'Обмотали обірваний щиток легендарним пакетом «АТБ» — ізоляція сильніша за бетон, підйомник ожив!'
+              : 'Синя ізострічка з’єднала обірваний контакт — підйомник знову має напругу!',
         };
       }
       if (activeHero === 'villain' && !flags.teapot_rescued) {
@@ -1057,6 +1089,50 @@ export function resolveInteraction(params: {
           sfx: 'success',
           heroAnim: 'surprised',
           line: 'ВОГНЯНИЙ?! Апчхи! Та беріть мій Золотий запобіжник і проходьте, поки я шукаю молоко!',
+        };
+      }
+      if (selectedItem === 'silpo_croissant') {
+        return {
+          speaker: 'petro',
+          removeItem: 'silpo_croissant',
+          giveItem: 'gold_fuse',
+          setFlags: ['petro_asleep', 'turnstile_passed', 'got_gold_fuse'],
+          sfx: 'success',
+          heroAnim: 'interact',
+          line: 'М-м-м, свіжий круасан із «Сільпо»! Як у Парижі, тільки з Золотим запобіжником у нагороду... хр-р-р...',
+        };
+      }
+      if (selectedItem === 'energy_kvass') {
+        return {
+          speaker: 'petro',
+          removeItem: 'energy_kvass',
+          giveItem: 'gold_fuse',
+          setFlags: ['petro_asleep', 'turnstile_passed', 'got_gold_fuse'],
+          sfx: 'success',
+          heroAnim: 'laugh',
+          line: 'Ого, крижаний енерго-квас із «Фори»! Беру вихідний, віддаю вам Золотий запобіжник і вимикаю турнікет!',
+        };
+      }
+      if (selectedItem === 'silpo_croissant') {
+        return {
+          speaker: 'petro',
+          removeItem: 'silpo_croissant',
+          giveItem: 'gold_fuse',
+          setFlags: ['petro_asleep', 'turnstile_passed', 'got_gold_fuse'],
+          sfx: 'success',
+          heroAnim: 'interact',
+          line: 'М-м-м, свіжий круасан із «Сільпо»! Як у Парижі, тільки з Золотим запобіжником у нагороду... хр-р-р...',
+        };
+      }
+      if (selectedItem === 'energy_kvass') {
+        return {
+          speaker: 'petro',
+          removeItem: 'energy_kvass',
+          giveItem: 'gold_fuse',
+          setFlags: ['petro_asleep', 'turnstile_passed', 'got_gold_fuse'],
+          sfx: 'success',
+          heroAnim: 'laugh',
+          line: 'Ого, крижаний енерго-квас із «Фори»! Беру вихідний, віддаю вам Золотий запобіжник і вимикаю турнікет!',
         };
       }
       if (activeHero === 'vynnyk') {
@@ -1488,6 +1564,440 @@ export function resolveInteraction(params: {
       heroAnim: 'laugh',
       line: 'Мур-р-р... Оце мені серіал! Світло є, таранька є, чайник свистить — кращої пригоди не вигадаєш.',
     };
+  }
+
+  // --- MARKET ALLEY & SUPERMARKETS ---
+  if (hotspotId === 'alley_to_shop') {
+    if (verb === 'look') {
+      return {
+        speaker: 'narrator',
+        line: 'Стежка назад до затишної сільської крамниці «Свічка».',
+      };
+    }
+    return {
+      transitionScene: { sceneId: 'shop', spawn: { x: 245, y: 625 } },
+      sfx: 'door',
+    };
+  }
+
+  if (hotspotId === 'enter_silpo') {
+    if (verb === 'look') {
+      return {
+        speaker: 'narrator',
+        heroAnim: 'look',
+        line: 'Яскрава вивіска «Сільпо» й аромат свіжої випічки манять навіть крізь темряву блекауту.',
+      };
+    }
+    return {
+      transitionScene: { sceneId: 'silpo', spawn: { x: 980, y: 615 } },
+      setFlags: ['visited_silpo'],
+      sfx: 'door',
+    };
+  }
+
+  if (hotspotId === 'silpo_to_alley') {
+    if (verb === 'look') {
+      return { speaker: 'narrator', line: 'Скляні двері на Торгову алею.' };
+    }
+    return {
+      transitionScene: { sceneId: 'market_alley', spawn: { x: 225, y: 565 } },
+      sfx: 'door',
+    };
+  }
+
+  if (hotspotId === 'enter_fora') {
+    if (verb === 'look') {
+      return {
+        speaker: 'narrator',
+        heroAnim: 'look',
+        line: 'Супермаркет «Фора» обіцяє жовті знижки -99% і зарядну станцію біля входу.',
+      };
+    }
+    return {
+      transitionScene: { sceneId: 'fora', spawn: { x: 880, y: 610 } },
+      setFlags: ['visited_fora'],
+      sfx: 'door',
+    };
+  }
+
+  if (hotspotId === 'fora_to_alley') {
+    if (verb === 'look') {
+      return { speaker: 'narrator', line: 'Вихід із «Фори» на Торгову алею.' };
+    }
+    return {
+      transitionScene: { sceneId: 'market_alley', spawn: { x: 640, y: 565 } },
+      sfx: 'door',
+    };
+  }
+
+  if (hotspotId === 'enter_atb') {
+    if (verb === 'look') {
+      return {
+        speaker: 'narrator',
+        heroAnim: 'look',
+        line: 'Легендарний «АТБ-Маркет»! Кажуть, його синій пакет переживе навіть кінець світу.',
+      };
+    }
+    return {
+      transitionScene: { sceneId: 'atb', spawn: { x: 1060, y: 625 } },
+      setFlags: ['visited_atb'],
+      sfx: 'door',
+    };
+  }
+
+  if (hotspotId === 'atb_to_alley') {
+    if (verb === 'look') {
+      return { speaker: 'narrator', line: 'Вихід з «АТБ» на Торгову алею.' };
+    }
+    return {
+      transitionScene: { sceneId: 'market_alley', spawn: { x: 1005, y: 565 } },
+      sfx: 'door',
+    };
+  }
+
+  if (hotspotId === 'alley_generator') {
+    if (verb === 'look') {
+      return {
+        speaker: 'narrator',
+        heroAnim: 'look',
+        line: 'Жовтий дизель-генератор героїчно тягне каси «Фори» й «АТБ». Дроти обмотано фірмовим пакетом «АТБ»!',
+      };
+    }
+    if (verb === 'use') {
+      if (activeHero === 'villain') {
+        return {
+          failId: 'fail_electrocution',
+          sfx: 'spark_fail',
+          screenShake: true,
+        };
+      }
+      return {
+        speaker: activeHero,
+        heroAnim: 'interact',
+        line: 'Генератор бадьоро пихтить на повну потужність — краще не чіпати паливний кран!',
+      };
+    }
+    return {
+      speaker: activeHero,
+      line: 'Гуде, мов козацький трактор у степу: дир-дир-дир!',
+    };
+  }
+
+  if (hotspotId === 'alley_carts') {
+    if (verb === 'look') {
+      return {
+        speaker: 'narrator',
+        line: 'Стрункий ряд металевих візків «АТБ», у яких кожне четверте колесо живе власним життям.',
+      };
+    }
+    return {
+      speaker: activeHero,
+      heroAnim: 'laugh',
+      line: 'Не час кататися на візках, хоча з гори до Водонапірної вежі був би славний тест-драйв!',
+    };
+  }
+
+  // --- SILPO INTERIOR ---
+  if (hotspotId === 'silpo_bakery') {
+    if (verb === 'look') {
+      return {
+        speaker: 'narrator',
+        heroAnim: 'look',
+        line: flags.took_croissant
+          ? 'На теплій полиці залишилися багети — найсмачніший круасан уже в сумці!'
+          : 'Від вітрини «Випічка» лине неймовірний аромат свіжих золотистих круасанів!',
+      };
+    }
+    if (verb === 'use') {
+      if (!flags.took_croissant) {
+        return {
+          speaker: activeHero,
+          giveItem: 'silpo_croissant',
+          setFlags: ['took_croissant'],
+          sfx: 'pickup',
+          heroAnim: 'interact',
+          line: 'Свіженький хрусткий круасан із «Сільпо»! Смакуватиме охоронцю Петру або підійде до перцю проти голуба!',
+        };
+      }
+      return {
+        speaker: activeHero,
+        line: 'Більше безкоштовних дегустаційних круасанів немає.',
+      };
+    }
+    return {
+      speaker: activeHero,
+      line: 'Оце запах! Навіть у блекаут «Сільпо» тримає хрумку марку.',
+    };
+  }
+
+  if (hotspotId === 'silpo_kso') {
+    if (verb === 'look') {
+      return {
+        speaker: 'narrator',
+        heroAnim: 'look',
+        line: 'Екран КСО світиться червоним: «АВАРІЙНИЙ РЕЖИМ: ПРИЙМАЄТЬСЯ ТІЛЬКИ КУПОН АБО VIP-ШАРМ».',
+      };
+    }
+    if (verb === 'use') {
+      if (selectedItem === 'fora_coupon' && !flags.took_batteries) {
+        return {
+          speaker: 'robot',
+          removeItem: 'fora_coupon',
+          giveItem: 'batteries',
+          setFlags: ['took_batteries', 'kso_hacked'],
+          sfx: 'success',
+          heroAnim: 'interact',
+          line: 'ПІК! Купон «Фори» несподівано спрацював у «Сільпо» — отримайте дві заряджені батарейки!',
+        };
+      }
+      if (activeHero === 'vynnyk' && !flags.took_batteries) {
+        return {
+          speaker: 'vynnyk',
+          giveItem: 'batteries',
+          setFlags: ['took_batteries', 'kso_hacked'],
+          sfx: 'success',
+          heroAnim: 'laugh',
+          spawnMusicNotes: true,
+          line: 'Вінник проспівав пін-код касі — КСО розчулилася і подарувала дві заряджені батарейки!',
+        };
+      }
+      if (activeHero === 'villain') {
+        return {
+          failId: 'fail_silpo_selfcheckout',
+          sfx: 'spark_fail',
+          screenShake: true,
+        };
+      }
+    }
+    return { dialogueId: 'silpo_kso_talk' };
+  }
+
+  if (hotspotId === 'silpo_chandelier') {
+    if (verb === 'look') {
+      return {
+        speaker: 'narrator',
+        heroAnim: 'look',
+        line: 'Розкішна козацька стімпанк-люстра з шестернями й гасовими лампами! Тільки дизайнери «Сільпо» могли таке придумати.',
+      };
+    }
+    return {
+      speaker: activeHero,
+      line: 'Гойдати таку красу ми точно не будемо — ще й світить вона краще за прожектор!',
+    };
+  }
+
+  // --- FORA INTERIOR ---
+  if (hotspotId === 'fora_promo_shelf') {
+    if (verb === 'look') {
+      return {
+        speaker: 'narrator',
+        heroAnim: 'look',
+        line: flags.took_fora_coupon
+          ? 'Усі жовті цінники «АКЦІЯ» на місці, але головний купон уже в нас.'
+          : 'Між пачками кукурудзяних пластівців стирчить яскравий акційний купон «Фори -99%»!',
+      };
+    }
+    if (verb === 'use') {
+      if (!flags.took_fora_coupon) {
+        return {
+          speaker: activeHero,
+          giveItem: 'fora_coupon',
+          setFlags: ['took_fora_coupon'],
+          sfx: 'pickup',
+          heroAnim: 'interact',
+          line: 'Зловили гарячу знижку! Купон «Фори -99%» стане в пригоді навіть на касі «Сільпо»!',
+        };
+      }
+      return {
+        speaker: activeHero,
+        line: 'Ліміт акційних купонів: 1 штука в одні руки!',
+      };
+    }
+  }
+
+  if (hotspotId === 'fora_fridge') {
+    if (verb === 'look') {
+      return {
+        speaker: 'narrator',
+        heroAnim: 'look',
+        line: flags.took_energy_kvass
+          ? 'Холодильник приємно дзюрчить прохолодою.'
+          : 'У крижаному холодильнику «НАПІЇ» виблискує пляшка «Козацького енерго-квасу»!',
+      };
+    }
+    if (verb === 'use') {
+      if (activeHero === 'villain') {
+        return {
+          failId: 'fail_fora_fridge',
+          sfx: 'spark_fail',
+          screenShake: true,
+        };
+      }
+      if (!flags.took_energy_kvass) {
+        return {
+          speaker: activeHero,
+          giveItem: 'energy_kvass',
+          setFlags: ['took_energy_kvass'],
+          sfx: 'pickup',
+          heroAnim: 'interact',
+          line: 'Взяли крижаний «Козацький енерго-квас»! Петру в диспетчерській він точно сподобається!',
+        };
+      }
+      return {
+        speaker: activeHero,
+        line: 'Дверцята краще тримати зачиненими — бережемо холод на випадок блекауту!',
+      };
+    }
+  }
+
+  if (hotspotId === 'fora_powerstation') {
+    if (verb === 'look') {
+      return {
+        speaker: 'narrator',
+        heroAnim: 'look',
+        line: 'Портативна зарядна станція «Фори» показує 98% заряду! Можна зарядити корпус ліхтарика або батарейки.',
+      };
+    }
+    if (verb === 'use') {
+      if (selectedItem === 'flashlight_body' || inventory.includes('flashlight_body')) {
+        return {
+          speaker: activeHero,
+          removeItem: 'flashlight_body',
+          giveItem: 'working_flashlight',
+          setFlags: ['crafted_flashlight', 'took_batteries'],
+          sfx: 'success',
+          heroAnim: 'laugh',
+          line: 'Підключили корпус ліхтарика до зарядної станції «Фори» — і за хвилину отримали готовий Робочий ліхтар!',
+        };
+      }
+      if (!flags.took_batteries && !inventory.includes('batteries') && !inventory.includes('working_flashlight')) {
+        return {
+          speaker: activeHero,
+          giveItem: 'batteries',
+          setFlags: ['took_batteries'],
+          sfx: 'success',
+          heroAnim: 'interact',
+          line: 'Швидка зарядка у «Форі»! Ось дві свіжозаряджені батарейки!',
+        };
+      }
+      return {
+        speaker: activeHero,
+        line: 'У нас уже все заряджено — дякуємо «Форі» за розетку!',
+      };
+    }
+  }
+
+  if (hotspotId === 'fora_checkout') {
+    if (verb === 'look') {
+      return {
+        speaker: 'narrator',
+        line: 'Каса «Фори» з тепленьким ліхтариком і касиркою, яка знає всі сільські новини.',
+      };
+    }
+    return { dialogueId: 'fora_checkout_talk' };
+  }
+
+  // --- ATB INTERIOR ---
+  if (hotspotId === 'atb_bag_pyramid') {
+    if (verb === 'look') {
+      return {
+        speaker: 'narrator',
+        heroAnim: 'look',
+        line: flags.took_atb_bag
+          ? 'Монументальна піраміда пакетів «АТБ» — гордість інженерії!'
+          : 'Велична підсвічена піраміда фірмових синіх пакетів «АТБ». Ізолює струм краще за ізострічку!',
+      };
+    }
+    if (verb === 'use') {
+      if (!flags.took_atb_bag) {
+        return {
+          speaker: activeHero,
+          giveItem: 'atb_bag',
+          setFlags: ['took_atb_bag'],
+          sfx: 'pickup',
+          heroAnim: 'laugh',
+          line: 'Здобули «Легендарний пакет АТБ»! Міцніший за титан — можна заізолювати щиток на вежі або коробку у дворі!',
+        };
+      }
+      return {
+        speaker: activeHero,
+        line: 'Один легендарний пакет «АТБ» у домі — і сім’я укомплектована на десять років уперед!',
+      };
+    }
+  }
+
+  if (hotspotId === 'atb_tovar_dnia') {
+    if (verb === 'look') {
+      return {
+        speaker: 'narrator',
+        heroAnim: 'look',
+        line: 'У яскраво-жовтому кошику «ТОВАР ДНЯ» є все: від радіо та ліхтариків до чарівної ізострічки й міні-дрона!',
+      };
+    }
+    if (verb === 'use') {
+      if (!flags.took_pepper && !inventory.includes('pepper') && !inventory.includes('fiery_pie')) {
+        return {
+          speaker: activeHero,
+          giveItem: 'pepper',
+          setFlags: ['took_pepper'],
+          sfx: 'pickup',
+          heroAnim: 'interact',
+          line: 'У кошику «Товар Дня» знайшовся пакетик пекучого перцю «Домашній»! Чудово підійде до круасана чи пиріжка!',
+        };
+      }
+      if (!flags.took_atb_tape && !inventory.includes('duct_tape')) {
+        return {
+          speaker: activeHero,
+          giveItem: 'duct_tape',
+          setFlags: ['took_atb_tape'],
+          sfx: 'pickup',
+          heroAnim: 'interact',
+          line: 'Ого, акційна синя ізострічка в «Товарі Дня»! Таке в хозяйстві зайвим не буває!',
+        };
+      }
+      return {
+        speaker: activeHero,
+        heroAnim: 'laugh',
+        line: 'Усе найцікавіше з кошика «Товар Дня» ми вже роздивилися!',
+      };
+    }
+  }
+
+  if (hotspotId === 'atb_checkout') {
+    if (verb === 'look') {
+      return {
+        speaker: 'narrator',
+        line: 'Легендарна швидкісна стрічка каси «АТБ». За правилами суворих бабусь, без черги сюди не потикатися!',
+      };
+    }
+    if (verb === 'use' || verb === 'talk') {
+      if (activeHero === 'villain') {
+        return {
+          failId: 'fail_atb_queue',
+          sfx: 'spark_fail',
+          screenShake: true,
+        };
+      }
+      if (activeHero === 'galya') {
+        return {
+          speaker: 'galya',
+          heroAnim: 'laugh',
+          line: 'Добрий вечір, дівчатка! Усе чесно, ми тільки подивитися «Товар Дня» і пакет узяли!',
+        };
+      }
+      if (activeHero === 'vynnyk') {
+        return {
+          speaker: 'vynnyk',
+          heroAnim: 'laugh',
+          spawnMusicNotes: true,
+          line: 'Вінник підморгнув черзі — і вся каса «АТБ» пропустила його без єдиного бурчання!',
+        };
+      }
+      return {
+        speaker: activeHero,
+        line: 'Черга чемна, пакет на місці — ідеальний порядок у «АТБ»!',
+      };
+    }
   }
 
   return {

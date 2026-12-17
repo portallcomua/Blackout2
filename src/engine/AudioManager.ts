@@ -100,7 +100,7 @@ export class AudioManager {
           ? nichYakaMisyachna
           : kind === 'shed_interior'
             ? kozakFolk
-            : kind === 'shop_interior'
+            : kind === 'shop_interior' || kind === 'market_alley'
               ? rozpryahaite
               : kind === 'tower_square' || kind === 'tv_rooftop'
                 ? chervonaKalyna

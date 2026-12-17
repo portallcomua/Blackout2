@@ -121,6 +121,30 @@ export const ITEMS: ItemDef[] = [
     description: 'Проявлений під ліхтарем код «49 → 21 → 7»! Відкриває бронедвері бункера й налаштовує фази.',
     iconKind: 'decoded_code',
   },
+  {
+    id: 'silpo_croissant',
+    name: 'Круасан із «Сільпо»',
+    description: 'Хрумкий масляний круасан із випічки «Сільпо». Пахне так, що прокинеться навіть охоронець Петро!',
+    iconKind: 'silpo_croissant',
+  },
+  {
+    id: 'fora_coupon',
+    name: 'Купон «Фори» -99%',
+    description: 'Жовтий акційний купон із «Фори». Відчиняє серця кас самообслуговування навіть у блекаут!',
+    iconKind: 'fora_coupon',
+  },
+  {
+    id: 'atb_bag',
+    name: 'Легендарний пакет «АТБ»',
+    description: 'Міцніший за титан і синю ізострічку! Ізолює щитки, не рветься та захищає від дощу й голубів.',
+    iconKind: 'atb_bag',
+  },
+  {
+    id: 'energy_kvass',
+    name: 'Козацький енерго-квас',
+    description: 'Крижаний напій із холодильника «Фори». Бадьорить охоронця Петра або дає турбо-силу для фіналу!',
+    iconKind: 'energy_kvass',
+  },
 ];
 
 export const ITEM_COMBINATIONS: ItemCombination[] = [
@@ -170,5 +194,13 @@ export const ITEM_COMBINATIONS: ItemCombination[] = [
     speaker: 'zelia',
     grantFlag: 'collector_code_seen',
     message: 'Під променем ліхтаря на плані проступили невидимі цифри чорнилом: «49 → 21 → 7»!',
+  },
+  {
+    itemA: 'silpo_croissant',
+    itemB: 'pepper',
+    resultItem: 'fiery_pie',
+    speaker: 'vynnyk',
+    grantFlag: 'crafted_fiery_pie',
+    message: 'Французький круасан із «Сільпо» плюс наш пекучий перець — вийшла вогняна випічка проти будь-якого голуба!',
   },
 ];

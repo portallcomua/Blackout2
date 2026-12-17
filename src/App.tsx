@@ -1221,7 +1221,7 @@ export default function App() {
               className="inline-flex min-h-[38px] items-center gap-1.5 rounded-lg border border-slate-700 bg-slate-800/80 px-3 text-xs font-semibold text-slate-300 hover:bg-slate-700 whitespace-nowrap shrink-0"
             >
               <Award className="h-3.5 w-3.5 text-amber-400" />
-              Журнал ({gameState.unlockedFails.length}/9)
+              Журнал ({gameState.unlockedFails.length}/{Object.keys(FAIL_EVENTS).length})
             </button>
 
             {gameState.inventory.includes('working_flashlight') && (

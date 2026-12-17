@@ -222,6 +222,106 @@ export function ItemIcon({ kind, className = 'w-7 h-7' }: ItemIconProps) {
           <circle cx="24" cy="14" r="3.5" fill="#38bdf8" />
         </svg>
       );
+    case 'silpo_croissant':
+      return (
+        <svg viewBox="0 0 36 36" className={className} fill="none">
+          <path
+            d="M7 23 C7 13, 15 10, 18 10 C21 10, 29 13, 29 23 C25 25, 22 23, 18 23 C14 23, 11 25, 7 23 Z"
+            fill="#f59e0b"
+            stroke="#451a03"
+            strokeWidth="2"
+          />
+          <path d="M13 12 L15 22 M18 10 V22 M23 12 L21 22" stroke="#92400e" strokeWidth="1.7" strokeLinecap="round" />
+          <path d="M11 16 Q18 13 25 16" stroke="#fde047" strokeWidth="1.4" strokeLinecap="round" opacity="0.7" />
+        </svg>
+      );
+    case 'fora_coupon':
+      return (
+        <svg viewBox="0 0 36 36" className={className} fill="none">
+          <rect x="4" y="9" width="28" height="18" rx="3" fill="#facc15" stroke="#14532d" strokeWidth="2" />
+          <rect x="4" y="9" width="8" height="18" rx="2" fill="#16a34a" />
+          <path d="M16 15 H28 M16 21 H24" stroke="#14532d" strokeWidth="2.4" strokeLinecap="round" />
+          <circle cx="8" cy="18" r="2.2" fill="#fef08a" />
+        </svg>
+      );
+    case 'atb_bag':
+      return (
+        <svg viewBox="0 0 36 36" className={className} fill="none">
+          <path
+            d="M12 12 C12 7, 24 7, 24 12"
+            stroke="#1d4ed8"
+            strokeWidth="2.4"
+            strokeLinecap="round"
+          />
+          <path
+            d="M8 12 H28 L30 30 H6 Z"
+            fill="#eff6ff"
+            stroke="#1e3a8a"
+            strokeWidth="2"
+            strokeLinejoin="round"
+          />
+          <rect x="9" y="18" width="18" height="7" rx="1.5" fill="#1d4ed8" />
+          <path d="M12 21.5 H24" stroke="#ef4444" strokeWidth="2.5" strokeLinecap="round" />
+        </svg>
+      );
+    case 'energy_kvass':
+      return (
+        <svg viewBox="0 0 36 36" className={className} fill="none">
+          <rect x="11" y="9" width="14" height="21" rx="3" fill="#16a34a" stroke="#052e16" strokeWidth="2" />
+          <rect x="14" y="6" width="8" height="3" rx="1" fill="#fde047" stroke="#052e16" strokeWidth="1.4" />
+          <path d="M19 13 L15 19 H20 L17 25" stroke="#fef08a" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" />
+        </svg>
+      );
+    case 'silpo_croissant':
+      return (
+        <svg viewBox="0 0 36 36" className={className} fill="none">
+          <path
+            d="M7 23 C7 13, 15 10, 18 10 C21 10, 29 13, 29 23 C25 25, 22 23, 18 23 C14 23, 11 25, 7 23 Z"
+            fill="#f59e0b"
+            stroke="#451a03"
+            strokeWidth="2"
+          />
+          <path d="M13 12 L15 22 M18 10 V22 M23 12 L21 22" stroke="#92400e" strokeWidth="1.7" strokeLinecap="round" />
+          <path d="M11 16 Q18 13 25 16" stroke="#fde047" strokeWidth="1.4" strokeLinecap="round" opacity="0.7" />
+        </svg>
+      );
+    case 'fora_coupon':
+      return (
+        <svg viewBox="0 0 36 36" className={className} fill="none">
+          <rect x="4" y="9" width="28" height="18" rx="3" fill="#facc15" stroke="#14532d" strokeWidth="2" />
+          <rect x="4" y="9" width="8" height="18" rx="2" fill="#16a34a" />
+          <path d="M16 15 H28 M16 21 H24" stroke="#14532d" strokeWidth="2.4" strokeLinecap="round" />
+          <circle cx="8" cy="18" r="2.2" fill="#fef08a" />
+        </svg>
+      );
+    case 'atb_bag':
+      return (
+        <svg viewBox="0 0 36 36" className={className} fill="none">
+          <path
+            d="M12 12 C12 7, 24 7, 24 12"
+            stroke="#1d4ed8"
+            strokeWidth="2.4"
+            strokeLinecap="round"
+          />
+          <path
+            d="M8 12 H28 L30 30 H6 Z"
+            fill="#eff6ff"
+            stroke="#1e3a8a"
+            strokeWidth="2"
+            strokeLinejoin="round"
+          />
+          <rect x="9" y="18" width="18" height="7" rx="1.5" fill="#1d4ed8" />
+          <path d="M12 21.5 H24" stroke="#ef4444" strokeWidth="2.5" strokeLinecap="round" />
+        </svg>
+      );
+    case 'energy_kvass':
+      return (
+        <svg viewBox="0 0 36 36" className={className} fill="none">
+          <rect x="11" y="9" width="14" height="21" rx="3" fill="#16a34a" stroke="#052e16" strokeWidth="2" />
+          <rect x="14" y="6" width="8" height="3" rx="1" fill="#fde047" stroke="#052e16" strokeWidth="1.4" />
+          <path d="M19 13 L15 19 H20 L17 25" stroke="#fef08a" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" />
+        </svg>
+      );
     case 'secret_plan':
     default:
       return (

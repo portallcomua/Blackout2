@@ -102,6 +102,33 @@ export const FAIL_EVENTS: Record<string, FailEvent> = {
     bonusFlag: 'fail_roof_seen',
     bonusNotice: 'Спершу виконай завдання Вінника (тарілка), Зелі (рубильник) та Баби Галі (чайник на вежі)!',
   },
+  fail_silpo_selfcheckout: {
+    id: 'fail_silpo_selfcheckout',
+    title: 'Неочікуваний товар у зоні пакування',
+    narratorLine:
+      'Спроба пробити по штрих-коду власну качалку чи палець на касі самообслуговування «Сільпо» розбудила тривогу «ЗВЕРНІТЬСЯ ДО КОНСУЛЬТАНТА»! Охорона миттєво видала виховний чек довжиною три метри!',
+    heroReaction: 'Ой! Навіть на КСО в блекаут суворіша перевірка, ніж на митниці!',
+    bonusFlag: 'fail_silpo_seen',
+    bonusNotice: 'Приклади акційний Купон «Фори» або заговори касу в ролі Зелі чи піснею Вінника.',
+  },
+  fail_fora_fridge: {
+    id: 'fail_fora_fridge',
+    title: 'Заморожений стратег у «Форі»',
+    narratorLine:
+      'Хуйло вирішив заховатися в морозилці «Фори» між пельменями й енерго-квасом, бо «там не дістануть санкції»! Дверцята клацнули — і перетворили геополітика на святкове ескімо!',
+    heroReaction: 'Бр-р-р! Хто вимкнув обігрів у цій арктичній шафі?!',
+    bonusFlag: 'fail_fora_seen',
+    bonusNotice: 'Обережно відкривай холодильник або спочатку візьми купон на акційній полиці!',
+  },
+  fail_atb_queue: {
+    id: 'fail_atb_queue',
+    title: 'Бунт черги на касі «АТБ»',
+    narratorLine:
+      'Пройти на касу «АТБ» без черги з криком «мені тільки спитати!» — смертельний номер! Загін бабусь із титановими пакетами миттєво заблокував прохід і виписав квиток назад у двір!',
+    heroReaction: 'Ай! Ці сині пакети «АТБ» б’ють точніше за балістичну ракету!',
+    bonusFlag: 'fail_atb_seen',
+    bonusNotice: 'Візьми пакет із піраміди ліворуч чесно, або дай Зелі / Бабі Галі домовитися на касі!',
+  },
 };
 
 export const DIALOGUES: Record<string, Record<string, DialogueNode>> = {
@@ -486,6 +513,24 @@ export const DIALOGUES: Record<string, Record<string, DialogueNode>> = {
           setFlags: ['petro_asleep', 'turnstile_passed', 'got_gold_fuse'],
         },
         {
+          id: 'petro_give_croissant',
+          label: 'Пригоститися хрумким круасаном із «Сільпо»?',
+          nextNodeId: 'petro_sleep_pie',
+          condition: { hasItems: ['silpo_croissant'], notFlags: ['petro_asleep'] },
+          removeItem: 'silpo_croissant',
+          giveItem: 'gold_fuse',
+          setFlags: ['petro_asleep', 'turnstile_passed', 'got_gold_fuse'],
+        },
+        {
+          id: 'petro_give_kvass',
+          label: 'Ось бадьорий козацький енерго-квас із «Фори»!',
+          nextNodeId: 'petro_sleep_pie',
+          condition: { hasItems: ['energy_kvass'], notFlags: ['petro_asleep'] },
+          removeItem: 'energy_kvass',
+          giveItem: 'gold_fuse',
+          setFlags: ['petro_asleep', 'turnstile_passed', 'got_gold_fuse'],
+        },
+        {
           id: 'petro_zelia_briefing',
           label: 'Шановний, позаплановий брифінг! Усі премії на рахунку, поки ви підписуєте акт!',
           nextNodeId: 'petro_bluffed',
@@ -622,6 +667,107 @@ export const DIALOGUES: Record<string, Record<string, DialogueNode>> = {
           nextNodeId: null,
         },
       ],
+    },
+  },
+
+  // --- SUPERMARKET DIALOGUES ---
+  silpo_kso_talk: {
+    start: {
+      id: 'start',
+      speaker: 'robot',
+      speakerName: 'Каса «Сільпо» КСО-3000',
+      emotion: 'neutral',
+      text: 'БІП! Аварійне живлення від генератора! Готівка не приймається! Скануйте товар або прикладіть секретний акційний купон!',
+      choices: [
+        {
+          id: 'kso_coupon',
+          label: 'Прикласти Купон «Фори» -99% (перевіримо сумісність!)',
+          nextNodeId: 'kso_coupon_ok',
+          condition: { hasItems: ['fora_coupon'], notFlags: ['took_batteries'] },
+          removeItem: 'fora_coupon',
+          giveItem: 'batteries',
+          setFlags: ['took_batteries', 'kso_hacked'],
+        },
+        {
+          id: 'kso_zelia_bluff',
+          label: 'У мене VIP-картка «Власний Рахунок: Козацький Преміум»!',
+          nextNodeId: 'kso_vip_ok',
+          condition: { heroIs: ['zelia'], notFlags: ['took_batteries'] },
+          giveItem: 'batteries',
+          setFlags: ['took_batteries', 'kso_hacked'],
+        },
+        {
+          id: 'kso_scan_hands',
+          label: 'Просканувати власні руки як акційний кавун',
+          nextNodeId: null,
+          triggerFailId: 'fail_silpo_selfcheckout',
+        },
+        {
+          id: 'kso_bye',
+          label: 'Обійдуся без чеку завдовжки з Хрещатик.',
+          nextNodeId: null,
+        },
+      ],
+    },
+    kso_coupon_ok: {
+      id: 'kso_coupon_ok',
+      speaker: 'robot',
+      speakerName: 'Каса «Сільпо» КСО-3000',
+      emotion: 'happy',
+      text: 'ЗНИЖКА 99% АКТИВОВАНА! Ваш бонус — дві свіжозаряджені батарейки в подарунковому лотку!',
+      nextNodeId: null,
+    },
+    kso_vip_ok: {
+      id: 'kso_vip_ok',
+      speaker: 'robot',
+      speakerName: 'Каса «Сільпо» КСО-3000',
+      emotion: 'surprised',
+      text: 'ОГО, КОЗАЦЬКИЙ ПРЕМІУМ! Видаю заряджені батарейки миттєво та бажаю сонячного блекауту!',
+      nextNodeId: null,
+    },
+  },
+
+  fora_checkout_talk: {
+    start: {
+      id: 'start',
+      speaker: 'liuda',
+      speakerName: 'Касирка «Фори» Оксанка',
+      emotion: 'neutral',
+      text: 'Доброго вечора! У нас сьогодні «Щаслива година» — круті знижки та зарядка гаджетів на станції біля дверей!',
+      choices: [
+        {
+          id: 'fora_ask_thief',
+          label: 'Чи не пробігав тут хтось із чарівним чайником?',
+          nextNodeId: 'fora_thief_reply',
+        },
+        {
+          id: 'fora_vynnyk_tip',
+          label: 'Можна пару теплих слів і автограф на чеку?',
+          nextNodeId: 'fora_vynnyk_reply',
+          condition: { heroIs: ['vynnyk'] },
+        },
+        {
+          id: 'fora_bye',
+          label: 'Дякую, беремо купон і біжимо далі!',
+          nextNodeId: null,
+        },
+      ],
+    },
+    fora_thief_reply: {
+      id: 'fora_thief_reply',
+      speaker: 'liuda',
+      speakerName: 'Касирка «Фори» Оксанка',
+      emotion: 'surprised',
+      text: 'Та промчав якийсь дивак до «АТБ», казав, що пакет «АТБ» витримає навіть коротке замикання на Водонапірній вежі!',
+      nextNodeId: 'start',
+    },
+    fora_vynnyk_reply: {
+      id: 'fora_vynnyk_reply',
+      speaker: 'liuda',
+      speakerName: 'Касирка «Фори» Оксанка',
+      emotion: 'happy',
+      text: 'Ой, Олежику! За ваш голос у «Форі» завжди 100% кешбек! Забирайте енерго-квас із холодильника та підзаряджайте ліхтарик на станції!',
+      nextNodeId: null,
     },
   },
 };
